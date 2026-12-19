@@ -19,6 +19,7 @@ export function Badge({ tone = "neutral", className, children, ...rest }: BadgeP
         .join(" ")}
       {...rest}
     >
+      <span className="ads-badge__dot" aria-hidden="true" />
       {children}
     </span>
   );

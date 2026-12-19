@@ -45,7 +45,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         />
         {error ? (
           <p className="ads-field__error" id={errorId}>
-            {error}
+            <span className="ads-field__error-icon" aria-hidden="true">
+              !
+            </span>
+            <span>{error}</span>
           </p>
         ) : null}
       </div>
