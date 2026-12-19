@@ -77,6 +77,3 @@ CI runs the same three commands on every push and pull request (`.github/workflo
 4. Add a Select component following the WAI-ARIA listbox pattern, with keyboard tests.
 5. Extract tokens into a standalone CSS file so non-React pages can use them.
 
-## Draft CV bullet
-
-Built an accessible React and TypeScript design system (8 components, CSS design tokens with light and dark themes) implementing WAI-ARIA patterns for tabs, switch, dialog, and form error handling, with keyboard navigation, visible focus, reduced-motion and forced-colours support, and a Vitest suite asserting the ARIA wiring.
