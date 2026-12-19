@@ -1,8 +1,14 @@
 # Accessible Design System
 
+[![CI](https://github.com/Kellycypher98/accessible-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/Kellycypher98/accessible-design-system/actions/workflows/ci.yml)
+
 A small React component library and showcase built around one rule: accessibility is behavior, not styling. Every component is keyboard operable, has a visible focus indicator, and wires its labels and states to assistive technology correctly.
 
 Built with Next.js, React, and TypeScript. Design tokens are plain CSS custom properties, so there is no styling runtime and no dependency beyond React.
+
+**Live demo:** https://accessible-design-system.vercel.app
+
+The showcase is a documentation site with a sticky header, sidebar navigation, a foundations section (colour, spacing, radius, and typography tokens), and one section per component with a live preview and accessibility notes. The visual identity is deep navy with a neon blue accent, in light and dark themes.
 
 ## Components
 
@@ -63,7 +69,7 @@ CI runs the same three commands on every push and pull request (`.github/workflo
 
 ## Honest limitations
 
-- This is a local MVP. It is not published to npm and has no live demo yet.
+- This is an MVP. It is not published to npm; the showcase above is the live demo.
 - Components are demonstrated in a showcase page, not in Storybook, and there is no visual regression testing.
 - Contrast ratios are chosen by design, not yet measured with an automated checker such as axe. Screen reader testing (NVDA, VoiceOver) has not been done yet; tests verify the ARIA wiring in jsdom, which is not the same thing.
 - The dialog relies on native `<dialog>` support, which is broadly available in current browsers but has no fallback for very old ones.
