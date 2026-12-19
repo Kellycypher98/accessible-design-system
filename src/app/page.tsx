@@ -2,6 +2,11 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  COMPONENT_CATEGORIES,
+  COMPONENT_INDEX,
+  filterComponents,
+} from "@/lib/component-index";
+import {
   Alert,
   Badge,
   Button,
@@ -14,7 +19,12 @@ import {
 
 const GITHUB_URL = "https://github.com/Kellycypher98/accessible-design-system";
 
-const FOUNDATION_LINKS = [{ id: "tokens", label: "Design tokens" }];
+const FOUNDATION_LINKS = [
+  { id: "components", label: "Component index" },
+  { id: "tokens", label: "Design tokens" },
+  { id: "design-md", label: "DESIGN.md" },
+];
+const DESIGN_MD_URL = `${GITHUB_URL}/blob/main/DESIGN.md`;
 
 const COMPONENT_LINKS = [
   { id: "button", label: "Button" },
@@ -28,17 +38,18 @@ const COMPONENT_LINKS = [
 ];
 
 const COLOR_TOKENS = [
-  { name: "Primary", token: "--ads-color-primary", value: "#0b53d6" },
-  { name: "Accent", token: "--ads-color-accent", value: "#0077a8" },
-  { name: "Text", token: "--ads-color-text", value: "#0a1730" },
-  { name: "Muted text", token: "--ads-color-text-muted", value: "#43536e" },
-  { name: "Background", token: "--ads-color-bg", value: "#f6f8fc" },
-  { name: "Surface", token: "--ads-color-surface", value: "#edf1f8" },
-  { name: "Border", token: "--ads-color-border", value: "#c9d4e6" },
-  { name: "Danger", token: "--ads-color-danger", value: "#b42318" },
-  { name: "Success", token: "--ads-color-success-dot", value: "#1a7f43" },
-  { name: "Warning", token: "--ads-color-warning-dot", value: "#b54708" },
-  { name: "Focus ring", token: "--ads-color-focus", value: "#d97706" },
+  { name: "Primary", token: "--ads-color-primary", value: "#4f46e5", usage: "Actions and links only" },
+  { name: "Accent", token: "--ads-color-accent", value: "#4f46e5", usage: "Same restrained accent" },
+  { name: "Text", token: "--ads-color-text", value: "#09090b", usage: "Headings and body text" },
+  { name: "Muted text", token: "--ads-color-text-muted", value: "#52525b", usage: "Descriptions and metadata" },
+  { name: "Background", token: "--ads-color-bg", value: "#fafafa", usage: "Page reading surface" },
+  { name: "Surface", token: "--ads-color-surface", value: "#f4f4f5", usage: "Quiet panels and chips" },
+  { name: "Raised surface", token: "--ads-color-surface-raised", value: "#ffffff", usage: "Cards and previews" },
+  { name: "Border", token: "--ads-color-border", value: "#e4e4e7", usage: "Hairline separation" },
+  { name: "Danger", token: "--ads-color-danger", value: "#b42318", usage: "Destructive actions and errors" },
+  { name: "Success", token: "--ads-color-success-dot", value: "#1a7f43", usage: "Success status marker" },
+  { name: "Warning", token: "--ads-color-warning-dot", value: "#b54708", usage: "Warning status marker" },
+  { name: "Focus ring", token: "--ads-color-focus", value: "#b45309", usage: "Visible keyboard focus" },
 ];
 
 const SPACING_TOKENS = [
@@ -53,10 +64,10 @@ const SPACING_TOKENS = [
 ];
 
 const RADIUS_TOKENS = [
-  { token: "--ads-radius-sm", value: "0.5rem" },
-  { token: "--ads-radius-md", value: "0.75rem" },
-  { token: "--ads-radius-lg", value: "1rem" },
-  { token: "--ads-radius-xl", value: "1.375rem" },
+  { token: "--ads-radius-sm", value: "0.375rem" },
+  { token: "--ads-radius-md", value: "0.5rem" },
+  { token: "--ads-radius-lg", value: "0.75rem" },
+  { token: "--ads-radius-xl", value: "1rem" },
   { token: "--ads-radius-pill", value: "999px" },
 ];
 
@@ -107,6 +118,13 @@ export default function ShowcasePage() {
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
   const [saved, setSaved] = useState(false);
+  const [componentQuery, setComponentQuery] = useState("");
+  const [componentCategory, setComponentCategory] = useState<string>("All");
+  const visibleComponents = filterComponents(
+    COMPONENT_INDEX,
+    componentQuery,
+    componentCategory,
+  );
 
   useEffect(() => {
     if (theme === "system") {
@@ -135,7 +153,7 @@ export default function ShowcasePage() {
           </span>
           <span className="brand__name">
             Accessible Design System
-            <small>React · TypeScript · WCAG-minded</small>
+            <small>v0.1.0 · Stable components</small>
           </span>
         </a>
         <div className="site-header__spacer" />
@@ -190,21 +208,21 @@ export default function ShowcasePage() {
         <main className="content" id="main">
           <div className="hero">
             <div className="hero__inner">
-              <span className="eyebrow">Accessibility is behavior, not styling</span>
+              <span className="eyebrow">Accessible Design System · v0.1.0</span>
               <h1>
-                Components everyone can <span className="hero__accent">actually use.</span>
+                Quiet components. <span className="hero__accent">Clear behavior.</span>
               </h1>
               <p className="hero__lede">
                 Eight React components built around keyboard access, visible
-                focus, and correct ARIA wiring. Tab through this page: every
-                control is reachable, labelled, and shows exactly where focus is.
+                focus, and correct ARIA wiring. The chrome stays monochrome so
+                the examples, states, and accessibility behavior carry the page.
               </p>
               <div className="hero__actions">
-                <a className="hero__cta hero__cta--primary" href="#button">
-                  Explore components
+                <a className="hero__cta hero__cta--primary" href="#components">
+                  Browse components
                 </a>
-                <a className="hero__cta hero__cta--secondary" href="#tokens">
-                  View design tokens
+                <a className="hero__cta hero__cta--secondary" href="#design-md">
+                  Read DESIGN.md
                 </a>
               </div>
               <ul className="hero__stats">
@@ -213,8 +231,8 @@ export default function ShowcasePage() {
                   <span>components</span>
                 </li>
                 <li>
-                  <strong>13</strong>
-                  <span>accessibility tests</span>
+                  <strong>16</strong>
+                  <span>tests, including search</span>
                 </li>
                 <li>
                   <strong>2</strong>
@@ -228,21 +246,110 @@ export default function ShowcasePage() {
             </div>
           </div>
 
+
+          <section className="doc-section" id="components" aria-labelledby="components-heading">
+            <div className="doc-section__header">
+              <span className="doc-section__kicker">Index</span>
+              <h2 id="components-heading">Components</h2>
+              <p className="doc-section__purpose">
+                Search by name, behavior, or pattern. Every component is stable,
+                keyboard operable, and documented with a live preview below.
+              </p>
+            </div>
+
+            <div className="component-tools">
+              <div className="component-search">
+                <label htmlFor="component-search">Search components</label>
+                <input
+                  id="component-search"
+                  type="search"
+                  value={componentQuery}
+                  onChange={(event) => setComponentQuery(event.target.value)}
+                  placeholder="Try keyboard, error, or modal"
+                  autoComplete="off"
+                />
+              </div>
+              <div className="filter-pills" role="group" aria-label="Filter by category">
+                {COMPONENT_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={componentCategory === category}
+                    onClick={() => setComponentCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+              <p className="result-count" aria-live="polite">
+                {visibleComponents.length} of {COMPONENT_INDEX.length} components
+              </p>
+            </div>
+
+            {visibleComponents.length > 0 ? (
+              <ul className="component-grid">
+                {visibleComponents.map((component) => (
+                  <li key={component.id}>
+                    <a className="component-card" href={`#${component.id}`}>
+                      <span className="palette-strip" aria-hidden="true">
+                        {component.palette.map((token) => (
+                          <span key={token} style={{ background: `var(${token})` }} />
+                        ))}
+                      </span>
+                      <span className="component-card__meta">
+                        <span>{component.category}</span>
+                        <span>{component.status}</span>
+                      </span>
+                      <span className="component-card__name">{component.name}</span>
+                      <span className="component-card__description">
+                        {component.description}
+                      </span>
+                      <span className="tag-list" aria-label={`${component.name} tags`}>
+                        {component.tags.slice(0, 3).map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="empty-state">
+                <h3>No components match</h3>
+                <p>Try a shorter search or choose another category.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setComponentQuery("");
+                    setComponentCategory("All");
+                  }}
+                >
+                  Clear search and filters
+                </button>
+              </div>
+            )}
+          </section>
+
           <section className="doc-section" id="tokens" aria-labelledby="tokens-heading">
             <div className="doc-section__header">
               <span className="doc-section__kicker">Foundations</span>
               <h2 id="tokens-heading">Design tokens</h2>
               <p className="doc-section__purpose">
-                Deep navy with a neon blue accent, expressed as plain CSS
-                custom properties. Components only consume tokens, so the
-                light and dark themes are one token swap, never a rewrite.
-                Swatches below follow the active theme; values shown are the
-                light theme.
+                A light neutral surface, white cards, hairline borders, and
+                one indigo accent reserved for actions and links. Dark theme
+                keeps the same restraint on near-black. Swatches follow the
+                active theme; hex values shown are the light theme. Contrast
+                ratios have not been measured with an automated checker yet.
               </p>
             </div>
 
             <div className="foundation-block">
               <h3>Colour</h3>
+              <div className="palette-strip palette-strip--large" aria-hidden="true">
+                {COLOR_TOKENS.slice(0, 8).map((color) => (
+                  <span key={color.token} style={{ background: `var(${color.token})` }} />
+                ))}
+              </div>
               <div className="swatch-grid">
                 {COLOR_TOKENS.map((color) => (
                   <div className="swatch" key={color.token}>
@@ -255,6 +362,7 @@ export default function ShowcasePage() {
                       <span className="swatch__name">{color.name}</span>
                       <span className="swatch__value">{color.token}</span>
                       <span className="swatch__value">{color.value}</span>
+                      <span className="swatch__usage">{color.usage}</span>
                     </div>
                   </div>
                 ))}
@@ -586,6 +694,51 @@ export default function ShowcasePage() {
               }
             />
           </Section>
+
+
+          <section className="doc-section" id="design-md" aria-labelledby="design-md-heading">
+            <div className="doc-section__header">
+              <span className="doc-section__kicker">For AI coding tools</span>
+              <h2 id="design-md-heading">Take the system with you</h2>
+              <p className="doc-section__purpose">
+                The repository includes a plain-text design specification, so a
+                person or an AI coding tool can follow the same tokens,
+                component patterns, and accessibility rules without guessing.
+              </p>
+            </div>
+            <div className="design-md-card">
+              <div className="design-md-card__top">
+                <span className="file-chip">DESIGN.md</span>
+                <span className="design-md-card__status">Version 0.1.0 · Stable</span>
+              </div>
+              <ol className="steps">
+                <li>
+                  <span aria-hidden="true">1</span>
+                  <div>
+                    <h3>Download or copy it</h3>
+                    <p>Open the file in GitHub and save the raw markdown.</p>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">2</span>
+                  <div>
+                    <h3>Drop it in the project root</h3>
+                    <p>Keep it beside the code so design decisions are versioned.</p>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">3</span>
+                  <div>
+                    <h3>Point your AI tool at it</h3>
+                    <p>Ask the tool to read DESIGN.md before building interface code.</p>
+                  </div>
+                </li>
+              </ol>
+              <a className="text-link" href={DESIGN_MD_URL}>
+                Open DESIGN.md on GitHub
+              </a>
+            </div>
+          </section>
 
           <footer className="site-footer">
             <p>
