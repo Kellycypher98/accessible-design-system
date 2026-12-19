@@ -8,7 +8,11 @@ Built with Next.js, React, and TypeScript. Design tokens are plain CSS custom pr
 
 **Live demo:** https://accessible-design-system.vercel.app
 
-The showcase is a documentation site with a sticky header, sidebar navigation, a foundations section (colour, spacing, radius, and typography tokens), and one section per component with a live preview and accessibility notes. The visual identity is deep navy with a neon blue accent, in light and dark themes.
+The showcase is a quiet documentation site with a sticky header, sidebar navigation, a searchable component index, a foundations section (colour, spacing, radius, and typography tokens), and one section per component with a live preview and accessibility notes. Chrome is monochrome with hairline borders and one indigo accent reserved for actions and links, in light and dark themes.
+
+## DESIGN.md
+
+[`DESIGN.md`](DESIGN.md) is a plain-text design specification in the project root. It records the colour, typography, spacing, radius, elevation, component, and accessibility rules implemented here, so a person or an AI coding tool can follow the system without guessing. Download or copy it, drop it in a project root, and point the tool at it before building interface code. Token values in `src/app/globals.css` remain the source of truth if the two ever disagree.
 
 ## Components
 
@@ -39,7 +43,7 @@ Components only consume tokens, so retheming is a token change, not a component 
 - **Keyboard first (WCAG 2.1.1, 2.4.7).** Every interactive element is a native button or input. Tabs add the full arrow key pattern. A skip link is the first focusable element on the page.
 - **Name, role, value (WCAG 4.1.2).** State is exposed programmatically: `aria-checked` on the switch, `aria-selected` on tabs, `aria-invalid` and `aria-busy` where they apply. Tests assert this wiring directly.
 - **Labels and instructions (WCAG 3.3.2, 1.3.1).** Form hints and errors are programmatically associated, not just placed nearby. Error text says how to fix the problem.
-- **Use of colour (WCAG 1.4.1).** Badges and alerts carry meaning in their text. Selected tabs also get a border and shadow change, not only a colour change.
+- **Use of colour (WCAG 1.4.1).** Badges and alerts carry meaning in their text. Selected tabs also get a raised surface and border change, not only a colour change.
 - **Contrast (WCAG 1.4.3).** Token pairs were chosen for at least 4.5:1 body text contrast in both themes. This has not yet been verified with an automated contrast checker, so treat it as a design target, not a measured claim.
 - **Target size (WCAG 2.5.8).** Medium buttons, inputs, and tabs are at least 44px tall. Small buttons are 32px and are meant for dense toolbars.
 - **Motion (WCAG 2.3.3).** `prefers-reduced-motion` disables animation and transitions, including the loading spinner rotation.
@@ -63,7 +67,7 @@ npm run typecheck  # tsc --noEmit
 npm run build      # Next.js production build
 ```
 
-The test suite covers accessible names, loading and disabled button behavior, label/hint/error wiring, alert roles, switch toggling and disabled state, the tabs keyboard logic and component behavior (roving tabindex, arrow/Home/End movement, focus following selection), and dialog labelling.
+The 16-test suite covers accessible names, component index search and category filtering, loading and disabled button behavior, label/hint/error wiring, alert roles, switch toggling and disabled state, the tabs keyboard logic and component behavior (roving tabindex, arrow/Home/End movement, focus following selection), and dialog labelling.
 
 CI runs the same three commands on every push and pull request (`.github/workflows/ci.yml`).
 
